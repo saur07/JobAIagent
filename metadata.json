@@ -1,0 +1,5 @@
+{
+  "name": "JobAgent AI",
+  "description": "AI-powered job search agent for fresher roles in Web Development, UI/UX, and AI Agents globally.",
+  "requestFramePermissions": ["geolocation"]
+}

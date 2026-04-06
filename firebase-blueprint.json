@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "User Preferences",
+      "description": "Stores user search criteria and notification settings",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "location": { "type": "string" },
+        "experienceLevel": { "type": "string" },
+        "searchTime": { "type": "string" }
+      },
+      "required": ["email", "keywords", "location", "experienceLevel", "searchTime"]
+    },
+    "JobLog": {
+      "title": "Job Log",
+      "description": "History of job searches and findings",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "jobs": { "type": "array" },
+        "insights": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}/preferences": {
+      "schema": "UserPreferences",
+      "description": "User specific search settings"
+    },
+    "/users/{userId}/logs": {
+      "schema": "JobLog",
+      "description": "History of searches for a user"
+    }
+  }
+}
